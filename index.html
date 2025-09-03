@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El Universo del Currículum: Un Viaje a Través de sus Dimensiones y Debates</title>
+  <meta name="description" content="Micrositio interactivo sobre teorías, tipos y debates del currículum. Autores clave, preguntas de reflexión y recursos." />
+  <style>
+    :root{
+      --bg:#0B0B32;          /* azul casi negro */
+      --primary:#2B3182;     /* azul institucional */
+      --accent:#00A6CE;      /* celeste */
+      --accent2:#18A75C;     /* verde */
+      --accent3:#7551A6;     /* violeta */
+      --text:#1f2937;        /* gris oscuro */
+      --muted:#4b5563;       /* gris medio */
+      --card:#ffffff;        /* blanco */
+      --soft:#f5f7ff;        /* fondo suave */
+      --ring: rgba(0,166,206,.35);
+      --shadow: 0 10px 24px rgba(0,0,0,.14);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:linear-gradient(180deg,#ffffff 0%,#f9fbff 100%)}
+    a{color:var(--primary);text-decoration:none}
+    a:focus{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+    /* ===== Navbar fija ===== */
+    .navbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(160%) blur(6px);border-bottom:1px solid #e5e7eb}
+    .navwrap{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:10px 16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--bg)}
+    .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));box-shadow:0 4px 12px rgba(0,166,206,.25)}
+    .navlinks{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+    .navlinks a{padding:8px 12px;border-radius:10px;color:#111827;font-weight:600}
+    .navlinks a:hover{background:#eef6ff}
+    .navlinks a.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 16px var(--ring)}
+
+    /* ===== Hero ===== */
+    .hero{position:relative;overflow:hidden}
+    .hero-wrap{max-width:1100px;margin:0 auto;padding:28px 16px 24px}
+    .hero-card{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;background:#fff;border:2px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#e6faff;color:#06566a;font-weight:700;border:1px solid #bdefff}
+    .title{font-size:clamp(26px,3vw,40px);line-height:1.15;margin:10px 0}
+    .subtitle{color:var(--muted);font-size:clamp(16px,2vw,18px)}
+    .hero-blob{aspect-ratio:4/3;border-radius:14px;background:radial-gradient(120% 120% at 90% 20%, #ffffff 0%, #e7fbff 30%, #f3f0ff 70%);border:1px dashed #c7d2fe;display:flex;align-items:center;justify-content:center}
+    .slogan{font-weight:800;color:var(--primary);text-align:center;padding:10px 12px;border-radius:12px;background:#f7f9ff;border:1px solid #e5e7eb}
+
+    /* ===== Secciones ===== */
+    section{scroll-margin-top:84px}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 16px}
+    .section{background:#fff;border-radius:var(--radius);border:1px solid #e5e7eb;box-shadow:var(--shadow);padding:20px}
+    h2{margin:0 0 10px 0;font-size:clamp(22px,2.2vw,28px);color:#0b0b32}
+    h3{margin:18px 0 8px;color:#111827}
+    p{line-height:1.6}
+    .grid{display:grid;gap:14px}
+    @media(min-width:860px){.grid.cols-2{grid-template-columns:1fr 1fr}}
+
+    /* ===== Carrusel autores (scroll-snap) ===== */
+    .carousel{display:grid;gap:12px}
+    .row{display:flex;gap:12px;overflow:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+    .author{min-width:220px;scroll-snap-align:start;background:linear-gradient(180deg,#ffffff, #f7fbff);border:1px solid #e5e7eb;border-radius:14px;padding:12px}
+    .author b{color:#0b0b32}
+
+    /* ===== Tarjetas (tradiciones y tipos) ===== */
+    .cards{display:grid;gap:12px}
+    @media(min-width:860px){.cards{grid-template-columns:repeat(4,1fr)}}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+    .card h4{margin:4px 0 6px;color:#0b0b32}
+
+    /* ===== Llamados/infografías ===== */
+    .callout{border-left:6px solid var(--primary);background:#f5f7ff;padding:12px;border-radius:12px}
+
+    /* ===== Cajas de reflexión ===== */
+    .reflect{border:1px solid #dbeafe;border-radius:14px;background:#f8fbff;padding:12px}
+    .reflect label{font-weight:700;color:#0b0b32}
+    .reflect textarea{width:100%;min-height:90px;margin-top:8px;border-radius:10px;padding:10px;border:1px solid #cbd5e1;font:inherit}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;box-shadow:0 6px 16px var(--ring)}
+
+    /* ===== Glosario (acordeón) ===== */
+    details{border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#fff}
+    summary{cursor:pointer;font-weight:800;color:#0b0b32}
+
+    /* ===== Footer ===== */
+    footer{background:#0b0b32;color:#e5e7eb}
+    footer a{color:#cde7ff;text-decoration:underline}
+
+    /* ===== Botón volver arriba ===== */
+    .toTop{position:fixed;right:16px;bottom:16px;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+    .toTop.show{opacity:1;pointer-events:auto}
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="navwrap">
+      <div class="brand"><span class="logo" aria-hidden="true"></span><span>Universo del Currículum</span></div>
+      <div class="navlinks" role="menubar">
+        <a href="#inicio" role="menuitem" class="active">Inicio</a>
+        <a href="#que-es" role="menuitem">¿Qué es?</a>
+        <a href="#polisemia" role="menuitem">Polisemia</a>
+        <a href="#tipos" role="menuitem">Tipos</a>
+        <a href="#miradas" role="menuitem">Miradas</a>
+        <a href="#debates" role="menuitem">Debates S. XXI</a>
+        <a href="#recursos" role="menuitem">Recursos</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO / INICIO ===== -->
+  <header id="inicio" class="hero" role="banner">
+    <div class="hero-wrap">
+      <div class="hero-card" aria-labelledby="t1">
+        <div>
+          <div class="badge" aria-label="Etiqueta temática">Currículum • Teorías • Prácticas</div>
+          <h1 class="title" id="t1">El Currículum: Más Allá del Plan de Estudios</h1>
+          <p class="subtitle">El currículum es un concepto central y complejo que excede el plan de estudios: es un artificio de <strong>selección, organización, distribución, transmisión y evaluación</strong> de contenidos. Su uso en Argentina crece desde los 60–70 (influencia anglosajona) y se consolida en las reformas de los 90.</p>
+          <p class="slogan" aria-label="Eslogan">“Explora el mapa oculto de la educación: un trayecto de saberes, poderes y transformaciones.”</p>
+        </div>
+        <div class="hero-blob" aria-hidden="true">
+          <div style="text-align:center;max-width:280px">
+            <div style="font-weight:800;color:#0b0b32">Autores/as clave</div>
+            <ul style="list-style:none;padding:0;margin:8px 0 0 0;color:#374151">
+              <li>Alicia de Alba</li>
+              <li>Inés Dussel</li>
+              <li>Lawrence Stenhouse</li>
+              <li>Ralph Tyler</li>
+              <li>Tomaz Tadeu da Silva</li>
+              <li>Joseph Schwab</li>
+              <li>Herbert Kliebard</li>
+              <li>María Raquel Coscarelli</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carrusel de autores -->
+      <div class="wrap" style="padding:12px 0 0">
+        <div class="carousel" aria-label="Carrusel de autores/as">
+          <div class="row" role="list">
+            <div class="author" role="listitem"><b>Alicia de Alba</b><br><small>Currículum, poder-saber, dimensiones políticas</small></div>
+            <div class="author" role="listitem"><b>Inés Dussel</b><br><small>Currículum y cultura digital</small></div>
+            <div class="author" role="listitem"><b>Lawrence Stenhouse</b><br><small>Investigación y desarrollo curricular</small></div>
+            <div class="author" role="listitem"><b>Ralph Tyler</b><br><small>Principios básicos del currículo</small></div>
+            <div class="author" role="listitem"><b>Tomaz Tadeu da Silva</b><br><small>Documentos de identidad</small></div>
+            <div class="author" role="listitem"><b>Joseph Schwab</b><br><small>La práctica como lenguaje</small></div>
+            <div class="author" role="listitem"><b>Herbert Kliebard</b><br><small>Tradiciones curriculares</small></div>
+            <div class="author" role="listitem"><b>María Raquel Coscarelli</b><br><small>Protocurrículum</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== SECCIÓN 2: ¿Qué es el Currículum? ===== -->
+  <section id="que-es" class="wrap" aria-labelledby="s2">
+    <div class="section">
+      <h2 id="s2">¿Qué es el Currículum? Una Definición en Construcción</h2>
+      <div class="grid cols-2">
+        <div>
+          <p><strong>Definición esencial.</strong> El currículum es una <em>síntesis de elementos culturales</em> (conocimientos, valores, costumbres, creencias, hábitos) que conforma una <strong>propuesta político-educativa</strong> impulsada por diversos grupos con intereses, a menudo, contradictorios. Es un <strong>documento público</strong> que expresa acuerdos sociales sobre lo que debe transmitirse a las nuevas generaciones.</p>
+          <p><strong>Función organizadora y reguladora.</strong> Opera como una <em>guía institucional</em> que organiza contenidos, fija patrones de relación y comunicación, regula tiempos y espacios y delimita grados de autonomía docente.</p>
+          <p><strong>Selección cultural.</strong> No es posible enseñar todo: siempre hay <em>elección</em> y, por ende, <em>exclusiones</em>. Esa selección trasciende decisiones individuales de docentes o instituciones.</p>
+          <div class="callout"><strong>Crítica:</strong> a menudo se <em>sobrestima</em> la reforma del texto prescripto: cambiar documentos es menos costoso que transformar condiciones estructurales (escuelas, trabajo docente, formación).</div>
+        </div>
+        <div>
+          <div class="reflect" data-key="reflexion-que-es">
+            <label for="r1">Preguntas de reflexión</label>
+            <textarea id="r1" placeholder="1) ¿Cómo se manifiesta la ‘selección de la cultura’ en tu ámbito? Ejemplo concreto.
+2) ¿Qué regulaciones del currículum percibís en tu día a día, más allá de los contenidos?" aria-label="Caja de reflexión sección ¿Qué es?"
+            ></textarea>
+            <div class="actions">
+              <button class="btn primary" data-save>Guardar</button>
+              <button class="btn" data-clear>Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN 3: Polisemia y tradiciones ===== -->
+  <section id="polisemia" class="wrap" aria-labelledby="s3">
+    <div class="section">
+      <h2 id="s3">La Polisemia del Currículum: Múltiples Lentes</h2>
+      <p><strong>Pluralidad de significados.</strong> “Currículum” es término <em>polisémico</em> con centenares de definiciones. En la práctica escolar, puede confundirse con plan de estudios, programas, diseño jurisdiccional o la propia enseñanza cotidiana.</p>
+      <p><strong>Complejización del campo.</strong> Se supera la idea reduccionista de “plan de estudios”: el campo incorpora nuevos <em>lenguajes</em> y <em>paradigmas</em> teóricos.</p>
+
+      <h3>Tradiciones curriculares (Herbert Kliebard)</h3>
+      <div class="cards" role="list">
+        <div class="card" role="listitem"><h4>Humanista</h4><p>Disciplinas clásicas para el desarrollo intelectual y una tradición común.</p></div>
+        <div class="card" role="listitem"><h4>Paidocentrismo</h4><p>Ajuste a etapas y modos de aprendizaje (psicología evolutiva).</p></div>
+        <div class="card" role="listitem"><h4>Eficientismo social</h4><p>Adecuación a industria/mercado; organización eficiente de experiencias.</p></div>
+        <div class="card" role="listitem"><h4>Reconstruccionismo social</h4><p>Reforma social y ciudadanía crítica (énfasis en Lengua y Cs. Sociales).</p></div>
+      </div>
+
+      <div class="callout" style="margin-top:12px"><strong>Currículum como híbrido.</strong> Las tradiciones coexisten como <em>capas de sentido</em> que negocian en cada reforma.</div>
+
+      <div class="reflect" data-key="reflexion-polisemia" style="margin-top:14px">
+        <label for="r2">Preguntas de reflexión</label>
+        <textarea id="r2" placeholder="1) ¿Cómo impacta la polisemia del término ‘currículum’ en tu institución?
+2) Identificá un ejemplo cercano de una o más tradiciones de Kliebard." aria-label="Caja de reflexión sección Polisemia"></textarea>
+        <div class="actions">
+          <button class="btn primary" data-save>Guardar</button>
+          <button class="btn" data-clear>Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN 4: Tipos de currículum ===== -->
+  <section id="tipos" class="wrap" aria-labelledby="s4">
+    <div class="section">
+      <h2 id="s4">Tipos de Currículum: Lo Explícito, Lo Oculto y Más</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>Prescripto (formal, escrito, oficial)</h3>
+          <p>Normativa que define fines, contenidos y actividades (ministerios/jurisdicciones). En Argentina suele adoptar forma de libro/folleto.</p>
+          <h3>Real (enseñado, vivido, práctico)</h3>
+          <p>Todo lo que sucede <em>en la acción</em>: relaciones, acuerdos/disensos, normas explícitas e implícitas.</p>
+          <h3>Oculto (Philip Jackson)</h3>
+          <p>Influencias formativas no explicitadas (preferencias docentes, modos de agradar o “sobrevivir”; disciplinamiento corporal).</p>
+          <h3>Nulo (Elliot Eisner)</h3>
+          <p>Lo que no se enseña y, sin embargo, puede ser crucial (perspectivas ausentes).</p>
+          <h3>Protocurrículum (M. R. Coscarelli)</h3>
+          <p>Propuestas incipientes gestadas en sociedad/cultura con matices formativos aún no formalizados.</p>
+          <div class="callout"><strong>Tensión norma–práctica.</strong> La letra prescripta no agota la práctica: enseñar implica <em>reinterpretar</em>.</div>
+        </div>
+        <div>
+          <div class="reflect" data-key="reflexion-tipos">
+            <label for="r3">Preguntas de reflexión</label>
+            <textarea id="r3" placeholder="1) Señalá un aprendizaje del currículum oculto y su mensaje implícito.
+2) ¿Qué contenidos integrarías del currículum nulo en tu contexto?" aria-label="Caja de reflexión sección Tipos"></textarea>
+            <div class="actions">
+              <button class="btn primary" data-save>Guardar</button>
+              <button class="btn" data-clear>Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN 5: Miradas políticas y filosóficas ===== -->
+  <section id="miradas" class="wrap" aria-labelledby="s5">
+    <div class="section">
+      <h2 id="s5">Miradas Políticas y Filosóficas del Currículum</h2>
+      <p><strong>Carácter político (no neutral).</strong> El currículum es <em>propuesta político-educativa</em> ligada a proyectos sociales amplios; espacio de <em>lucha, negociación e imposición</em> entre grupos con intereses contradictorios.</p>
+      <p><strong>Poder y regulación (Alicia de Alba + Foucault).</strong> Dispositivo de <em>poder-saber</em> que regula espacios y discursos, organiza saberes y vínculos.</p>
+      <p><strong>Hegemonía y resistencia (Giroux, McLaren).</strong> El currículum refleja hegemonías y resistencias.</p>
+      <p><strong>Dimensiones del currículum (De Alba).</strong> Dimensiones generales (política, social, ideológica) y particulares (institucional, didáctico-áulica). <strong>Currere</strong> (W. Pinar): de sustantivo a <em>verbo</em>, proceso de subjetivación y reconstrucción social.</p>
+
+      <div class="reflect" data-key="reflexion-miradas" style="margin-top:14px">
+        <label for="r4">Preguntas de reflexión</label>
+        <textarea id="r4" placeholder="1) ¿Cómo se manifiestan relaciones de poder en el currículum de una institución que conozcas?
+2) ¿Qué grupos influyeron en los contenidos en un período histórico local (mirada gramsciana)?" aria-label="Caja de reflexión sección Miradas"></textarea>
+        <div class="actions">
+          <button class="btn primary" data-save>Guardar</button>
+          <button class="btn" data-clear>Limpiar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN 6: Debates y desafíos S. XXI ===== -->
+  <section id="debates" class="wrap" aria-labelledby="s6">
+    <div class="section">
+      <h2 id="s6">Debates Actuales y Desafíos para el Currículum del Siglo XXI</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>Nuevas alfabetizaciones</h3>
+          <p>Incluir alfabetización <strong>digital y audiovisual</strong> como saberes legítimos junto a la lectoescritura.</p>
+          <h3>Tecnologías en el currículum</h3>
+          <p>No sólo recursos didácticos: también ámbitos <em>productivos y culturales</em> contemporáneos.</p>
+          <h3>Temas transversales y controversiales</h3>
+          <p>Género, DDHH, ambiente, desigualdad, responsabilidad social; apertura a saberes emergentes y diversos.</p>
+          <h3>Justicia curricular (R. Connell, Jurjo Torres)</h3>
+          <p>Revisar el <em>canon</em> para atender a <strong>todos los colectivos</strong> y construir una sociedad más justa.</p>
+          <h3>Subjetividad e identidad</h3>
+          <p>El currículum (explícito, vivido, oculto) es <em>productor de subjetividades</em>.</p>
+          <div class="callout"><strong>Evitar la fragmentación.</strong> No “engordar” con más materias; promover <em>articulación democrática</em> de saberes.</div>
+        </div>
+        <div>
+          <div class="reflect" data-key="reflexion-debates">
+            <label for="r5">Preguntas de reflexión</label>
+            <textarea id="r5" placeholder="1) ¿Cómo integrar alfabetización digital sin desvalorizar la lectoescritura?
+2) ¿Qué cambios harías para avanzar en justicia curricular en tu nivel?" aria-label="Caja de reflexión sección Debates"></textarea>
+            <div class="actions">
+              <button class="btn primary" data-save>Guardar</button>
+              <button class="btn" data-clear>Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECCIÓN 7: Recursos (bibliografía + glosario) ===== -->
+  <section id="recursos" class="wrap" aria-labelledby="s7">
+    <div class="section">
+      <h2 id="s7">Para ir más lejos: Recursos adicionales</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>Bibliografía breve (muestra)</h3>
+          <ul>
+            <li><strong>Alicia de Alba</strong>: <em>Curriculum: Crisis, mito y perspectivas</em>; textos sobre currículum y poder-saber.</li>
+            <li><strong>Inés Dussel</strong>: “¿Es el currículum escolar relevante en la cultura digital?”.</li>
+            <li><strong>Lawrence Stenhouse</strong>: <em>Investigación y desarrollo del curriculum</em>.</li>
+            <li><strong>Ralph Tyler</strong>: <em>Principios básicos del currículo</em>.</li>
+            <li><strong>Tomaz Tadeu da Silva</strong>: <em>Documentos de identidad</em>.</li>
+            <li><strong>Joseph Schwab</strong>: “La práctica: un lenguaje para el currículum”.</li>
+            <li><strong>Herbert Kliebard</strong>: <em>The Struggle for the American Curriculum</em>.</li>
+            <li><strong>María Raquel Coscarelli</strong>: Protocurrículum.</li>
+            <li><strong>William Pinar</strong>: <em>La teoría del curriculum</em>; <em>Currere</em>.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Glosario comentado (muestra)</h3>
+          <details>
+            <summary>Currere</summary>
+            <p>Enfoque de W. Pinar: el currículum como <em>proceso</em> (verbo) de subjetivación y reconstrucción social.</p>
+          </details>
+          <details>
+            <summary>Currículum oculto</summary>
+            <p>Aprendizajes no explicitados pero decisivos en la vida escolar (normas implícitas, hábitos, códigos).</p>
+          </details>
+          <details>
+            <summary>Currículum nulo</summary>
+            <p>Conocimientos ausentes del plan que podrían ser relevantes para la formación integral.</p>
+          </details>
+          <details>
+            <summary>Protocurrículum</summary>
+            <p>Propuestas incipientes en la cultura que anticipan formaciones futuras sin estar formalizadas.</p>
+          </details>
+          <details>
+            <summary>Justicia curricular</summary>
+            <p>Revisión del canon para incluir perspectivas y necesidades de todos los grupos sociales.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:14px">
+        <button class="btn primary" id="exportar">Descargar mis notas</button>
+        <button class="btn" id="borrarTodo">Borrar mis notas</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top:0">
+    <footer class="section" role="contentinfo" style="background:#0b0b32;color:#dbeafe;border-color:#1e293b">
+      <div class="grid cols-2">
+        <div>
+          <strong>Universo del Currículum</strong><br/>
+          Micrositio educativo para explorar dimensiones, tradiciones y debates contemporáneos del currículum.
+        </div>
+        <div>
+          <span>Diseño accesible y responsive. © 2025</span><br/>
+          <small>Este sitio menciona autores/as y teorías con fines académicos.</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== Botón volver arriba ===== -->
+  <button class="btn toTop" id="toTop" aria-label="Volver arriba">↑</button>
+
+  <script>
+    // ===== Nav active al hacer scroll =====
+    const links = document.querySelectorAll('.navlinks a');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+    const toTop = document.getElementById('toTop');
+
+    const onScroll = () => {
+      const y = window.scrollY + 120;
+      sections.forEach((sec, i) => {
+        if(!sec) return;
+        const top = sec.offsetTop, bottom = top + sec.offsetHeight;
+        if(y >= top && y < bottom){
+          links.forEach(l=>l.classList.remove('active'));
+          links[i].classList.add('active');
+        }
+      });
+      if(window.scrollY > 500){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+
+    // ===== Botón volver arriba =====
+    toTop?.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // ===== Notas en localStorage por sección =====
+    function setupReflect(box){
+      const key = box.dataset.key || 'notas';
+      const textarea = box.querySelector('textarea');
+      const saveBtn = box.querySelector('[data-save]');
+      const clearBtn = box.querySelector('[data-clear]');
+      // Cargar
+      const saved = localStorage.getItem(key);
+      if(saved) textarea.value = saved;
+      // Guardar
+      saveBtn?.addEventListener('click', ()=>{
+        localStorage.setItem(key, textarea.value);
+        saveBtn.textContent = 'Guardado ✔';
+        setTimeout(()=> saveBtn.textContent = 'Guardar', 1200);
+      });
+      // Limpiar
+      clearBtn?.addEventListener('click', ()=>{
+        textarea.value = '';
+        localStorage.removeItem(key);
+      });
+    }
+
+    document.querySelectorAll('.reflect').forEach(setupReflect);
+
+    // ===== Exportar todas las notas =====
+    document.getElementById('exportar')?.addEventListener('click', ()=>{
+      const keys = ['reflexion-que-es','reflexion-polisemia','reflexion-tipos','reflexion-miradas','reflexion-debates'];
+      const data = {};
+      keys.forEach(k=>{ const v = localStorage.getItem(k); if(v) data[k] = v; });
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mis_notas_curriculum.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // ===== Borrar todas las notas =====
+    document.getElementById('borrarTodo')?.addEventListener('click', ()=>{
+      const keys = ['reflexion-que-es','reflexion-polisemia','reflexion-tipos','reflexion-miradas','reflexion-debates'];
+      keys.forEach(k=> localStorage.removeItem(k));
+      document.querySelectorAll('.reflect textarea').forEach(t=> t.value = '');
+    });
+  </script>
+</body>
+</html>
